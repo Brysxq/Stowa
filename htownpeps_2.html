@@ -1,0 +1,555 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>htownpeps — Everyday Wellness, Done Right</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400;9..144,500;9..144,600&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --white: #FFFFFF;
+    --fog: #F5F5F3;
+    --line: #E4E3E0;
+    --grey: #8A8D89;
+    --charcoal: #23261F;
+    --sage: #4C6B5A;
+    --sage-deep: #35493D;
+  }
+  *{box-sizing:border-box;}
+  html{scroll-behavior:smooth;}
+  body{
+    margin:0;
+    background:var(--white);
+    color:var(--charcoal);
+    font-family:'Inter',sans-serif;
+    -webkit-font-smoothing:antialiased;
+  }
+  h1,h2,h3,.display{
+    font-family:'Fraunces',serif;
+    font-weight:500;
+    margin:0;
+    letter-spacing:-0.01em;
+  }
+  a{color:inherit;}
+  img{max-width:100%;display:block;}
+  .wrap{max-width:1120px;margin:0 auto;padding:0 24px;}
+
+  header{
+    position:sticky; top:0; z-index:50;
+    background:rgba(255,255,255,0.92);
+    backdrop-filter: blur(8px);
+    border-bottom:1px solid var(--line);
+  }
+  nav.wrap{
+    display:flex; align-items:center; justify-content:space-between;
+    padding-top:20px; padding-bottom:20px;
+  }
+  .logo{
+    font-family:'Fraunces',serif;
+    font-weight:600;
+    font-size:21px;
+    letter-spacing:0.01em;
+  }
+  nav ul{list-style:none; display:flex; gap:32px; margin:0; padding:0;}
+  nav ul a{
+    font-size:13px; font-weight:500; text-transform:uppercase; letter-spacing:0.07em;
+    text-decoration:none; color:var(--charcoal);
+    opacity:0.7;
+    transition:opacity .2s ease;
+  }
+  nav ul a:hover, nav ul a:focus-visible{opacity:1;}
+  .cart-btn{
+    background:var(--charcoal); color:var(--white); border:none;
+    padding:10px 18px; font-family:'Inter',sans-serif; font-weight:600;
+    text-transform:uppercase; letter-spacing:0.05em; font-size:12.5px;
+    cursor:pointer; border-radius:2px;
+    transition: background .2s ease;
+  }
+  .cart-btn:hover{background:var(--sage-deep);}
+  .cart-btn:focus-visible, a:focus-visible, button:focus-visible{outline:2px solid var(--sage); outline-offset:2px;}
+
+  .hero{
+    position:relative;
+    overflow:hidden;
+    padding:100px 0 90px;
+    border-bottom:1px solid var(--line);
+    background:var(--fog);
+  }
+  .hero-bg-motif{
+    position:absolute; top:0; right:-6%; height:120%; width:56%;
+    opacity:0.55; pointer-events:none;
+  }
+  .hero-inner{
+    position:relative;
+    display:grid; grid-template-columns:1.1fr 0.9fr; gap:40px; align-items:center;
+  }
+  .eyebrow{
+    color:var(--sage-deep); font-size:12.5px; font-weight:600; letter-spacing:0.16em;
+    text-transform:uppercase; margin-bottom:18px; display:inline-block;
+  }
+  .hero h1{
+    font-size:clamp(38px, 5.2vw, 62px);
+    line-height:1.04;
+    color:var(--charcoal);
+  }
+  .hero h1 em{font-style:italic; color:var(--sage-deep);}
+  .hero p.sub{
+    font-size:16.5px; color:#5C5F58; max-width:440px; margin-top:22px; line-height:1.65;
+  }
+  .hero-ctas{display:flex; gap:14px; margin-top:34px;}
+  .btn-primary{
+    background:var(--charcoal); color:var(--white); border:none;
+    padding:14px 26px; font-family:'Inter',sans-serif; font-weight:600;
+    text-transform:uppercase; letter-spacing:0.05em; font-size:13.5px;
+    cursor:pointer; text-decoration:none; display:inline-block; border-radius:2px;
+    transition:background .2s ease;
+  }
+  .btn-primary:hover{background:var(--sage-deep);}
+  .btn-ghost{
+    border:1px solid #C9C7C2; color:var(--charcoal);
+    padding:14px 26px; font-family:'Inter',sans-serif; font-weight:600;
+    text-transform:uppercase; letter-spacing:0.05em; font-size:13.5px;
+    text-decoration:none; display:inline-block; border-radius:2px;
+    transition:border-color .2s ease, background .2s ease;
+    background:var(--white);
+  }
+  .btn-ghost:hover{border-color:var(--sage-deep); background:var(--fog);}
+
+  .trust-strip{ border-bottom:1px solid var(--line); padding:18px 0; }
+  .trust-strip .wrap{
+    display:flex; justify-content:space-between; flex-wrap:wrap; gap:16px;
+    font-size:12.5px; letter-spacing:0.04em; color:var(--grey); text-transform:uppercase;
+  }
+  .trust-strip span{font-weight:600; color:var(--charcoal);}
+
+  section{padding:90px 0;}
+  .section-head{
+    display:flex; justify-content:space-between; align-items:flex-end;
+    margin-bottom:44px; gap:24px; flex-wrap:wrap;
+    border-bottom:1px solid var(--line);
+    padding-bottom:24px;
+  }
+  .section-head h2{font-size:clamp(28px,4vw,38px); color:var(--charcoal);}
+  .section-head p{color:#6B6E67; font-size:15px; max-width:400px; margin:0;}
+
+  .grid{display:grid; grid-template-columns:repeat(3, 1fr); gap:28px;}
+  .card{
+    background:var(--white);
+    border:1px solid var(--line);
+    border-radius:3px;
+    overflow:hidden;
+    display:flex; flex-direction:column;
+    transition:transform .2s ease, box-shadow .2s ease;
+  }
+  .card:hover{transform:translateY(-4px); box-shadow:0 14px 30px rgba(35,38,31,0.08);}
+  .card-art{
+    aspect-ratio:4/3;
+    position:relative;
+    display:flex; align-items:center; justify-content:center;
+    background:var(--fog);
+    border-bottom:1px solid var(--line);
+  }
+  .card-art .mono{
+    font-family:'Inter',sans-serif; font-weight:600; font-size:13px;
+    color:var(--sage-deep); letter-spacing:0.06em; text-transform:uppercase;
+    border:1px solid var(--sage-deep); padding:6px 14px; border-radius:2px;
+    background:var(--white);
+  }
+  .card-body{padding:22px; display:flex; flex-direction:column; gap:8px; flex:1;}
+  .card-tag{font-size:11px; color:var(--sage-deep); text-transform:uppercase; letter-spacing:0.1em; font-weight:600;}
+  .card-body h3{font-size:19px; color:var(--charcoal); font-weight:500;}
+  .card-desc{font-size:13.5px; color:#6B6E67; line-height:1.55; flex:1;}
+  .card-footer{
+    display:flex; align-items:center; justify-content:space-between;
+    margin-top:10px; padding-top:14px; border-top:1px solid var(--line);
+  }
+  .price{font-family:'Fraunces',serif; font-size:18px; color:var(--charcoal); font-weight:500;}
+  .add-btn{
+    background:transparent; border:1px solid #C9C7C2; color:var(--charcoal);
+    padding:9px 14px; font-size:12px; font-weight:600; letter-spacing:0.05em; text-transform:uppercase;
+    cursor:pointer; border-radius:2px; transition:all .2s ease;
+  }
+  .add-btn:hover{background:var(--charcoal); border-color:var(--charcoal); color:var(--white);}
+  .add-btn.added{background:var(--sage-deep); border-color:var(--sage-deep); color:var(--white);}
+
+  .quality{background:var(--fog); border-top:1px solid var(--line); border-bottom:1px solid var(--line);}
+  .quality-grid{display:grid; grid-template-columns:repeat(3,1fr); gap:36px;}
+  .quality-item .num{font-family:'Fraunces',serif; font-size:15px; color:var(--sage-deep); margin-bottom:14px; display:block;}
+  .quality-item h3{font-size:19px; margin-bottom:10px; font-weight:500;}
+  .quality-item p{font-size:14px; color:#6B6E67; line-height:1.6; margin:0;}
+
+  .about{position:relative; overflow:hidden;}
+  .about-bg-motif{
+    position:absolute; top:-10%; right:-10%; width:60%; height:120%;
+    opacity:0.5; pointer-events:none; z-index:0;
+  }
+  .about .wrap{position:relative; z-index:1; max-width:720px;}
+  .about h2{font-size:clamp(28px,4.5vw,42px); margin-bottom:22px;}
+  .about p{color:#4E514A; line-height:1.75; font-size:16px; margin-bottom:18px;}
+  .about .signoff{font-family:'Fraunces',serif; font-style:italic; color:var(--sage-deep); margin-top:26px; font-size:17px;}
+
+  .contact{text-align:center; background:var(--fog); border-top:1px solid var(--line); border-bottom:1px solid var(--line);}
+  .contact h2{font-size:clamp(28px,5vw,42px); margin-bottom:14px;}
+  .contact p{color:#6B6E67; max-width:480px; margin:0 auto 30px; line-height:1.6;}
+  .email-pill{
+    display:inline-flex; align-items:center; gap:10px;
+    border:1px solid var(--charcoal); color:var(--charcoal);
+    padding:14px 26px; border-radius:999px;
+    font-family:'Fraunces',serif; font-size:16px; letter-spacing:0.01em;
+    text-decoration:none;
+    transition:background .2s ease, color .2s ease;
+  }
+  .email-pill:hover{background:var(--charcoal); color:var(--white);}
+
+  footer{padding:36px 0;}
+  footer .wrap{ display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:14px; }
+  footer .foot-logo{font-family:'Fraunces',serif; font-weight:600;}
+  footer .foot-links{display:flex; gap:22px; font-size:13px; color:#6B6E67;}
+  footer .foot-links a{text-decoration:none; transition:color .2s ease;}
+  footer .foot-links a:hover{color:var(--sage-deep);}
+  footer .disclaimer{
+    font-size:11.5px; color:var(--grey); margin-top:18px; line-height:1.6;
+    border-top:1px solid var(--line); padding-top:18px;
+  }
+
+  .cart-overlay{
+    position:fixed; inset:0; background:rgba(35,38,31,0.35);
+    opacity:0; pointer-events:none; transition:opacity .25s ease; z-index:90;
+  }
+  .cart-overlay.open{opacity:1; pointer-events:auto;}
+  .cart-drawer{
+    position:fixed; top:0; right:0; height:100%; width:380px; max-width:88vw;
+    background:var(--white); border-left:1px solid var(--line);
+    transform:translateX(100%); transition:transform .3s ease;
+    z-index:91; display:flex; flex-direction:column;
+  }
+  .cart-drawer.open{transform:translateX(0);}
+  .cart-head{
+    padding:22px 24px; border-bottom:1px solid var(--line);
+    display:flex; justify-content:space-between; align-items:center;
+  }
+  .cart-head h3{font-size:18px; font-weight:500;}
+  .close-cart{background:none; border:none; color:var(--charcoal); font-size:22px; cursor:pointer; line-height:1;}
+  .cart-items{flex:1; overflow-y:auto; padding:16px 24px;}
+  .cart-empty{color:#6B6E67; font-size:14px; margin-top:20px;}
+  .cart-line{
+    display:flex; justify-content:space-between; align-items:center;
+    padding:12px 0; border-bottom:1px solid var(--line); font-size:14px;
+  }
+  .cart-line .name{font-weight:600;}
+  .cart-line .meta{color:var(--grey); font-size:12px;}
+  .cart-line button{
+    background:none; border:none; color:#A14C3B; font-size:12px; cursor:pointer;
+    text-transform:uppercase; letter-spacing:0.05em; font-weight:600;
+  }
+  .cart-foot{padding:20px 24px; border-top:1px solid var(--line);}
+  .cart-total{display:flex; justify-content:space-between; font-family:'Fraunces',serif; font-size:17px; margin-bottom:16px;}
+  .checkout-btn{
+    width:100%; background:var(--charcoal); color:var(--white); border:none;
+    padding:14px; font-family:'Inter',sans-serif; font-weight:600; text-transform:uppercase;
+    letter-spacing:0.05em; font-size:13.5px; cursor:pointer; border-radius:2px;
+    text-decoration:none; display:block; text-align:center;
+  }
+  .checkout-btn:hover{background:var(--sage-deep);}
+  .cart-note{font-size:11.5px; color:var(--grey); margin-top:10px; text-align:center; line-height:1.5;}
+
+  @media (max-width:860px){
+    nav ul{display:none;}
+    .hero-inner{grid-template-columns:1fr;}
+    .hero-bg-motif{display:none;}
+    .grid{grid-template-columns:repeat(2,1fr);}
+    .quality-grid{grid-template-columns:1fr;}
+    .about-bg-motif{opacity:0.3;}
+  }
+  @media (max-width:520px){
+    .grid{grid-template-columns:1fr;}
+    .hero{padding:64px 0;}
+    section{padding:64px 0;}
+  }
+</style>
+</head>
+<body>
+
+<header>
+  <nav class="wrap">
+    <div class="logo">htownpeps</div>
+    <ul>
+      <li><a href="#shop">Shop</a></li>
+      <li><a href="#quality">Sourcing</a></li>
+      <li><a href="#about">About</a></li>
+      <li><a href="#contact">Contact</a></li>
+    </ul>
+    <button class="cart-btn" id="openCart">Cart (<span id="cartCount">0</span>)</button>
+  </nav>
+</header>
+
+<section class="hero">
+  <svg class="hero-bg-motif" viewBox="0 0 400 500" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+    <g stroke="#35493D" stroke-width="1.4" fill="none" opacity="0.5">
+      <line x1="80" y1="90" x2="180" y2="140"/>
+      <line x1="180" y1="140" x2="180" y2="240"/>
+      <line x1="180" y1="240" x2="90" y2="290"/>
+      <line x1="180" y1="140" x2="270" y2="100"/>
+      <line x1="270" y1="100" x2="330" y2="150"/>
+      <line x1="180" y1="240" x2="270" y2="290"/>
+      <line x1="270" y1="290" x2="270" y2="380"/>
+      <line x1="270" y1="290" x2="350" y2="330"/>
+      <line x1="90" y1="290" x2="90" y2="390"/>
+      <line x1="90" y1="390" x2="160" y2="430"/>
+    </g>
+    <g fill="#4C6B5A">
+      <circle cx="80" cy="90" r="7"/>
+      <circle cx="180" cy="140" r="9"/>
+      <circle cx="180" cy="240" r="7"/>
+      <circle cx="270" cy="100" r="6"/>
+      <circle cx="330" cy="150" r="7"/>
+      <circle cx="90" cy="290" r="7"/>
+      <circle cx="270" cy="290" r="9"/>
+      <circle cx="270" cy="380" r="6"/>
+      <circle cx="350" cy="330" r="7"/>
+      <circle cx="90" cy="390" r="6"/>
+      <circle cx="160" cy="430" r="7"/>
+    </g>
+  </svg>
+  <div class="wrap hero-inner">
+    <div>
+      <span class="eyebrow">Houston · Third-Party Tested</span>
+      <h1>Everyday wellness,<br><em>done properly.</em></h1>
+      <p class="sub">Vitamins, protein, and aminos sourced from vetted manufacturers and independently tested for purity. No proprietary blends, no guesswork — just what's on the label.</p>
+      <div class="hero-ctas">
+        <a href="#shop" class="btn-primary">Shop the essentials</a>
+        <a href="#quality" class="btn-ghost">How we source</a>
+      </div>
+    </div>
+    <div></div>
+  </div>
+</section>
+
+<div class="trust-strip">
+  <div class="wrap">
+    <div><span>Third-party lab tested</span> · every batch</div>
+    <div><span>GMP-certified</span> manufacturing partners</div>
+    <div><span>Free local pickup</span> in Houston</div>
+  </div>
+</div>
+
+<section id="shop">
+  <div class="wrap">
+    <div class="section-head">
+      <h2>The Essentials</h2>
+      <p>A short, honest catalog. We'd rather stock nine things we trust completely than ninety we don't.</p>
+    </div>
+    <div class="grid" id="productGrid"></div>
+  </div>
+</section>
+
+<section class="quality" id="quality">
+  <div class="wrap">
+    <div class="section-head">
+      <h2>How we source</h2>
+      <p>Every product on this site goes through the same three checks before it earns a spot on the shelf.</p>
+    </div>
+    <div class="quality-grid">
+      <div class="quality-item">
+        <span class="num">01</span>
+        <h3>Vetted manufacturers</h3>
+        <p>We only work with GMP-certified facilities that manufacture to pharmaceutical-grade standards, not general supplement minimums.</p>
+      </div>
+      <div class="quality-item">
+        <span class="num">02</span>
+        <h3>Independent lab testing</h3>
+        <p>Every batch is verified by a third-party lab for purity and potency before it's listed — certificates of analysis available on request.</p>
+      </div>
+      <div class="quality-item">
+        <span class="num">03</span>
+        <h3>Transparent labels</h3>
+        <p>What's on the label is what's in the bottle. No proprietary blends hiding actual dosages, no filler ingredients.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="about" id="about">
+  <svg class="about-bg-motif" viewBox="0 0 400 500" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+    <g stroke="#4C6B5A" stroke-width="1.2" fill="none" opacity="0.35">
+      <line x1="60" y1="60" x2="150" y2="110"/>
+      <line x1="150" y1="110" x2="150" y2="210"/>
+      <line x1="150" y1="210" x2="70" y2="260"/>
+      <line x1="150" y1="110" x2="240" y2="70"/>
+      <line x1="240" y1="70" x2="300" y2="120"/>
+      <line x1="150" y1="210" x2="240" y2="260"/>
+      <line x1="240" y1="260" x2="240" y2="350"/>
+      <line x1="70" y1="260" x2="70" y2="360"/>
+    </g>
+    <g fill="#8A8D89">
+      <circle cx="60" cy="60" r="6"/>
+      <circle cx="150" cy="110" r="8"/>
+      <circle cx="150" cy="210" r="6"/>
+      <circle cx="240" cy="70" r="5"/>
+      <circle cx="300" cy="120" r="6"/>
+      <circle cx="70" cy="260" r="6"/>
+      <circle cx="240" cy="260" r="8"/>
+      <circle cx="240" cy="350" r="5"/>
+      <circle cx="70" cy="360" r="5"/>
+    </g>
+  </svg>
+  <div class="wrap">
+    <span class="eyebrow">Our Story</span>
+    <h2>Started with a simple frustration.</h2>
+    <p>htownpeps began the way a lot of small Houston businesses do — with a problem nobody else was solving well. Every supplement aisle looked the same: crowded labels, proprietary blends that hid real dosages, and no easy way to tell which brands actually tested what they claimed to sell.</p>
+    <p>So we built the store we wished existed. We work directly with GMP-certified manufacturers, insist on third-party lab testing for every batch, and keep the catalog small on purpose — nine products we'd hand to a friend without hesitation, instead of ninety we'd have to explain away.</p>
+    <p>We're not a wellness brand chasing trends. We're a small, Houston-based team that believes the basics — good protein, clean vitamins, aminos that do what they say — should be easy to trust and easy to find.</p>
+    <p class="signoff">— The htownpeps team</p>
+  </div>
+</section>
+
+<section class="contact" id="contact">
+  <div class="wrap">
+    <span class="eyebrow">Get In Touch</span>
+    <h2>Questions, custom orders,<br>wholesale — just email.</h2>
+    <p>We're a small operation, so every order gets a real reply from a real person here in Houston.</p>
+    <a class="email-pill" href="mailto:Brysx@proton.me">✉ Brysx@proton.me</a>
+  </div>
+</section>
+
+<footer>
+  <div class="wrap">
+    <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:14px;">
+      <div class="foot-logo">htownpeps</div>
+      <div class="foot-links">
+        <a href="#shop">Shop</a>
+        <a href="#quality">Sourcing</a>
+        <a href="#about">About</a>
+        <a href="mailto:Brysx@proton.me">Brysx@proton.me</a>
+      </div>
+    </div>
+    <p class="disclaimer">These statements have not been evaluated by the Food and Drug Administration. These products are not intended to diagnose, treat, cure, or prevent any disease. Consult your physician before starting any new supplement.</p>
+  </div>
+</footer>
+
+<div class="cart-overlay" id="cartOverlay"></div>
+<div class="cart-drawer" id="cartDrawer">
+  <div class="cart-head">
+    <h3>Your Cart</h3>
+    <button class="close-cart" id="closeCart" aria-label="Close cart">&times;</button>
+  </div>
+  <div class="cart-items" id="cartItems">
+    <p class="cart-empty">Your cart is empty.</p>
+  </div>
+  <div class="cart-foot">
+    <div class="cart-total"><span>Total</span><span id="cartTotal">$0</span></div>
+    <a class="checkout-btn" id="checkoutBtn" href="#">Checkout by Email</a>
+    <p class="cart-note">We confirm final availability & payment over email at Brysx@proton.me before anything ships.</p>
+  </div>
+</div>
+
+<script>
+  const products = [
+    { id:'p1', tag:'Protein', name:'Whey Protein Isolate', price:44, desc:'Unflavored or vanilla, cold-processed to preserve amino acid content. 25g protein per scoop.' },
+    { id:'p2', tag:'Multivitamin', name:'Daily Multivitamin', price:22, desc:'Full-spectrum vitamins and minerals in bioavailable forms, no mega-dosing fillers.' },
+    { id:'p3', tag:'Omega-3', name:'Fish Oil Omega-3', price:26, desc:'Molecularly distilled for purity, tested for heavy metals, 1000mg EPA/DHA per serving.' },
+    { id:'p4', tag:'Mineral', name:'Magnesium Glycinate', price:19, desc:'A gentle, highly absorbable form of magnesium for everyday use.' },
+    { id:'p5', tag:'Vitamin', name:'Vitamin D3 + K2', price:18, desc:'Balanced D3/K2 ratio in a simple MCT oil base, third-party verified potency.' },
+    { id:'p6', tag:'Performance', name:'Creatine Monohydrate', price:24, desc:'Micronized, unflavored, the single most studied form of creatine available.' },
+    { id:'p7', tag:'Aminos', name:'BCAA / EAA Blend', price:29, desc:'Full essential amino acid profile in a clean, unsweetened formulation.' },
+    { id:'p8', tag:'Gut Health', name:'Probiotic Complex', price:32, desc:'Multi-strain probiotic with a shelf-stable delivery system, no refrigeration needed.' },
+    { id:'p9', tag:'Collagen', name:'Collagen Peptides', price:28, desc:'Hydrolyzed, unflavored collagen that mixes into coffee, smoothies, or water.' }
+  ];
+
+  const grid = document.getElementById('productGrid');
+  const cart = {};
+
+  function renderProducts(){
+    grid.innerHTML = products.map(p => `
+      <div class="card">
+        <div class="card-art"><span class="mono">${p.tag}</span></div>
+        <div class="card-body">
+          <span class="card-tag">${p.tag}</span>
+          <h3>${p.name}</h3>
+          <p class="card-desc">${p.desc}</p>
+          <div class="card-footer">
+            <span class="price">$${p.price}</span>
+            <button class="add-btn" data-id="${p.id}">Add</button>
+          </div>
+        </div>
+      </div>
+    `).join('');
+  }
+
+  function updateCartUI(){
+    const items = Object.values(cart);
+    const cartItems = document.getElementById('cartItems');
+    const cartCount = document.getElementById('cartCount');
+    const cartTotal = document.getElementById('cartTotal');
+    const checkoutBtn = document.getElementById('checkoutBtn');
+
+    const totalQty = items.reduce((s,i)=>s+i.qty,0);
+    const totalPrice = items.reduce((s,i)=>s+i.qty*i.price,0);
+    cartCount.textContent = totalQty;
+    cartTotal.textContent = '$' + totalPrice;
+
+    if(items.length === 0){
+      cartItems.innerHTML = '<p class="cart-empty">Your cart is empty.</p>';
+    } else {
+      cartItems.innerHTML = items.map(i => `
+        <div class="cart-line">
+          <div>
+            <div class="name">${i.name}</div>
+            <div class="meta">Qty ${i.qty} · $${i.price} each</div>
+          </div>
+          <button data-remove="${i.id}">Remove</button>
+        </div>
+      `).join('');
+    }
+
+    const subject = encodeURIComponent('htownpeps order');
+    const body = encodeURIComponent('Hi htownpeps,\n\nI\'d like to order:\n') +
+      (items.length ? items.map(i => `%0D%0A- ${i.name} x${i.qty} ($${i.price} each)`).join('') : encodeURIComponent('- ')) +
+      encodeURIComponent(`\n\nEstimated total: $${totalPrice}\n\nMy name:\nShipping or pickup address:\n\nThanks!`);
+
+    checkoutBtn.href = `mailto:Brysx@proton.me?subject=${subject}&body=${body}`;
+  }
+
+  grid?.addEventListener('click', e => {
+    const btn = e.target.closest('.add-btn');
+    if(!btn) return;
+    const id = btn.dataset.id;
+    const product = products.find(p => p.id === id);
+    if(!cart[id]){
+      cart[id] = { ...product, qty: 1 };
+    } else {
+      cart[id].qty += 1;
+    }
+    btn.textContent = 'Added ✓';
+    btn.classList.add('added');
+    setTimeout(()=>{ btn.textContent = 'Add'; btn.classList.remove('added'); }, 900);
+    updateCartUI();
+  });
+
+  document.getElementById('cartItems').addEventListener('click', e => {
+    const rm = e.target.closest('[data-remove]');
+    if(!rm) return;
+    delete cart[rm.dataset.remove];
+    updateCartUI();
+  });
+
+  const cartDrawer = document.getElementById('cartDrawer');
+  const cartOverlay = document.getElementById('cartOverlay');
+  document.getElementById('openCart').addEventListener('click', () => {
+    cartDrawer.classList.add('open');
+    cartOverlay.classList.add('open');
+  });
+  function closeCartFn(){
+    cartDrawer.classList.remove('open');
+    cartOverlay.classList.remove('open');
+  }
+  document.getElementById('closeCart').addEventListener('click', closeCartFn);
+  cartOverlay.addEventListener('click', closeCartFn);
+
+  renderProducts();
+  updateCartUI();
+</script>
+
+</body>
+</html>
